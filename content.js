@@ -5,7 +5,7 @@ window.SITE_CONTENT = {
     image: "./assets/backgrounds/seaside.webp",
     position: "50% 52%",
     mobilePosition: "56% 50%",
-    location: { place: "土耳其 · 切什梅", detail: "爱琴海岸" }
+    location: { place: "土耳其 · 切什梅", detail: "爱琴海岸", date: "2026-07-05" }
   },
   profile: {
     name: "扶安", englishName: "Finnian",

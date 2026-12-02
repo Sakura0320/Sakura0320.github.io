@@ -62,6 +62,14 @@
         caption.append(el("span", "zy-postmark-context", "背景照片拍摄于"), el("strong", "", place));
         const detail = settings.location.detail?.trim();
         if (detail) caption.append(el("span", "zy-postmark-detail", detail));
+        const date = settings.location.date;
+        const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+        if (parts) {
+          const [, year, month, day] = parts;
+          const taken = el("time", "zy-postmark-date", year + "年" + Number(month) + "月" + Number(day) + "日");
+          taken.dateTime = date;
+          caption.append(taken);
+        }
         mark.append(seal, caption);
         toolbar.append(mark);
       }, { once: true });

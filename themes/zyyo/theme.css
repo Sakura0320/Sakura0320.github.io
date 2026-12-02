@@ -231,6 +231,7 @@
 .zy-postmark-caption strong { font: 650 15px/1.35 "Songti SC", "Noto Serif CJK SC", SimSun, serif; letter-spacing: .05em; }
 .zy-postmark-detail { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.4; letter-spacing: .13em; }
 .zy-postmark-detail::after { content: ""; width: 18px; height: 3px; border-block: 1px solid currentColor; opacity: .6; }
+.zy-postmark-date { font-size: 12px; line-height: 1.35; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .zy-postmark-context { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .has-photo .zy-layout {
   width: 60%; max-width: 1040px; margin: 0 0 0 max(3.4vw, calc((100vw - 1680px) / 2));
@@ -310,6 +311,7 @@
 }
 @media (max-width:360px) {
   .zy-postmark { padding-inline: 6px 8px; gap: 5px; }
+  .zy-postmark:has(time) { padding-block: 3px; transform: translateY(-8px) rotate(-3deg); }
   .zy-postmark-seal { width: 26px; height: 26px; }
   .zy-postmark-caption strong { letter-spacing: .01em; }
 }
