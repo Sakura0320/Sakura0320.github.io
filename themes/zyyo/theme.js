@@ -197,7 +197,17 @@
       const words = el("span", "zy-entry-copy");
       words.append(el("strong", "", labels[id]), el("small", "", description));
       const badge = el("span", "zy-entry-badge");
-      badge.append(icon(glyph));
+      badge.setAttribute("aria-hidden", "true");
+      const art = id === "album" ? album[0]?.image : id === "music" ? music[0]?.cover : null;
+      if (art) {
+        const thumbnail = picture(art);
+        badge.classList.add("has-art");
+        thumbnail.addEventListener("error", () => {
+          badge.classList.remove("has-art");
+          badge.replaceChildren(icon(glyph));
+        }, { once: true });
+        badge.append(thumbnail);
+      } else badge.append(icon(glyph));
       card.append(words, badge);
       cards.append(card);
     }
@@ -205,7 +215,12 @@
     body.append(header, pixels, directory);
     if (album.length) {
       const gallery = el("section", "zy-gallery");
-      gallery.append(heading("album", "相册速览"));
+      const galleryBar = el("div", "zy-gallery-bar");
+      const allPhotos = sectionButton("album", "zy-all-photos");
+      allPhotos.textContent = "查看全部";
+      allPhotos.setAttribute("aria-label", "查看全部 " + album.length + " 张照片");
+      galleryBar.append(heading("album", "相册速览"), allPhotos);
+      gallery.append(galleryBar);
       const photos = el("div", "zy-photos");
       album.slice(0, 3).forEach((photo, photoIndex) => {
         const item = sectionButton("album", "zy-photo", { photoIndex });

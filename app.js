@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const { profile, motto, album, music, blog } = window.SITE_CONTENT;
+  const { profile, motto, album, blog } = window.SITE_CONTENT;
   const byId = id => document.getElementById(id);
   const home = byId("home");
   const dialog = byId("panel");
@@ -19,7 +19,8 @@
   let opening;
   let phase = "intro";
   let displayedTopic = "";
-  let photoIndex = -1;
+  let displayedPostId;
+  let displayedPhotoIndex;
   let lastRouteUrl = "";
 
   function el(tag, className, value) {
@@ -51,6 +52,7 @@
     for (const line of text) root.append(el("p", "", line));
   }
   const fullName = profile.name + " · " + profile.englishName;
+  byId("panel-owner").textContent = profile.englishName;
   document.title = fullName + " · 个人主页";
   document.querySelector('meta[name="description"]').content = profile.intro.join(" ");
 
@@ -86,9 +88,13 @@
 
   function showAbout() {
     const identity = el("div", "profile-id");
-    identity.append(image(profile.avatar, profile.avatarAlt), el("h3", "", fullName));
+    const name = el("div");
+    name.append(el("h3", "", profile.name), el("span", "profile-signature", profile.englishName));
+    identity.append(image(profile.avatar, profile.avatarAlt), name);
     panel.append(identity);
-    paragraphs(panel, [...profile.intro, ...profile.about]);
+    const story = el("div", "profile-story");
+    paragraphs(story, [...profile.intro, ...profile.about]);
+    panel.append(story);
     if (profile.interests.length) {
       const tags = el("div", "interests");
       for (const item of profile.interests) tags.append(el("span", "", item));
@@ -109,139 +115,30 @@
     if (motto.source) panel.append(el("p", "quote-source", "—— " + motto.source));
   }
 
-  function showAlbum(focusIndex) {
-    photoIndex = -1;
-    panel.replaceChildren();
-    if (!album.length) { panel.append(el("p", "muted", "相册还没有照片。")); return; }
-    const tiles = el("div", "album-grid");
-    album.forEach((photo, index) => {
-      const tile = button("", "photo-tile", () => { location.hash = "album/" + (index + 1); });
-      tile.setAttribute("aria-label", "放大查看「" + photo.title + "」");
-      const preview = image(photo.image, photo.alt);
-      preview.loading = "lazy";
-      tile.append(preview, el("span", "", photo.title));
-      tiles.append(tile);
-    });
-    panel.append(tiles);
-    if (Number.isInteger(focusIndex)) tiles.children[focusIndex]?.focus();
-  }
-
-  function viewPhoto(index, focusControl = "back") {
-    photoIndex = (index + album.length) % album.length;
-    const photo = album[photoIndex];
-    const back = button("返回相册", "btn", () => {
-      history.replaceState(null, "", "#album");
-      lastRouteUrl = location.href;
-      showAlbum(photoIndex);
-    });
-    const figure = el("figure", "photo-view");
-    const caption = el("figcaption");
-    caption.append(el("strong", "", photo.title), document.createTextNode(photo.caption || ""));
-    figure.append(image(photo.image, photo.alt), caption);
-    panel.replaceChildren(back, figure);
-    let focus = back;
-    if (album.length > 1) {
-      const controls = el("div", "photo-controls");
-      const previous = button("上一张", "btn", () => turnPhoto(-1));
-      const next = button("下一张", "btn", () => turnPhoto(1));
-      const position = el("span", "meta", (photoIndex + 1) + " / " + album.length);
-      position.setAttribute("aria-label", "第 " + (photoIndex + 1) + " 张，共 " + album.length + " 张");
-      controls.append(previous, position, next);
-      panel.append(controls);
-      if (focusControl === "next") focus = next;
-      if (focusControl === "previous") focus = previous;
-    }
-    focus.focus({ preventScroll: true });
-  }
-  function turnPhoto(step) {
-    const index = (photoIndex + step + album.length) % album.length;
-    history.replaceState(null, "", "#album/" + (index + 1));
+  function replaceHash(fragment) {
+    history.replaceState(history.state, "", "#" + fragment);
     lastRouteUrl = location.href;
-    viewPhoto(index, step > 0 ? "next" : "previous");
+    displayedPhotoIndex = readRoute()?.photoIndex;
   }
 
-  function showMusic() {
-    if (!music.length) { panel.append(el("p", "muted", "歌单里暂时还没有曲目。")); return; }
-    const track = el("div", "track");
-    const cover = el("img");
-    const info = el("div");
-    const title = el("h3");
-    const artist = el("p", "muted");
-    const player = el("audio");
-    player.controls = true;
-    player.preload = "metadata";
-    const feedback = el("p", "muted");
-    feedback.setAttribute("role", "status");
-    feedback.hidden = true;
-    player.addEventListener("error", () => {
-      feedback.textContent = "这首曲目暂时无法播放，请检查音频文件或选择其他曲目。";
-      feedback.hidden = false;
-    });
-    info.append(title, artist, player, feedback);
-    track.append(cover, info);
-    panel.append(track);
-    const playlist = el("ul", "track-list");
-    function selectTrack(index) {
-      const song = music[index];
-      player.pause();
-      feedback.hidden = true;
-      track.classList.toggle("no-cover", !song.cover);
-      cover.hidden = !song.cover;
-      if (song.cover) { cover.src = song.cover; cover.alt = song.coverAlt || ""; }
-      title.textContent = song.title;
-      artist.textContent = song.artist;
-      player.setAttribute("aria-label", "播放 " + song.title);
-      player.src = song.src;
-      [...playlist.querySelectorAll("button")].forEach((item, i) => item.setAttribute("aria-current", String(i === index)));
-    }
-    if (music.length > 1) {
-      music.forEach((song, index) => {
-        const li = el("li");
-        const item = button(song.title, "track-item", () => {
-          selectTrack(index);
-          player.play().catch(() => { /* The native controls remain available. */ });
-        });
-        item.append(el("span", "", song.artist));
-        li.append(item);
-        playlist.append(li);
-      });
-      panel.append(playlist);
-    }
-    selectTrack(0);
-  }
-
-  function showBlog(post) {
-    if (post) {
-      const back = el("a", "btn", "返回文章列表");
-      back.href = "#blog";
-      const article = el("article", "article");
-      article.append(el("span", "meta", post.date + "　/　" + post.category), el("h3", "", post.title));
-      if (post.summary) article.append(el("p", "muted", post.summary));
-      paragraphs(article, post.body);
-      if (post.url) article.append(website("阅读原文", post.url));
-      panel.append(back, article);
+  function returnToList(topic) {
+    const origin = history.state?.finnianList;
+    if (origin?.topic === topic && origin.depth > 0) {
+      history.go(-origin.depth);
       return;
     }
-    const list = el("div", "posts");
-    for (const item of [...blog.posts].sort((a,b) => b.date.localeCompare(a.date))) {
-      const link = el("a", "post-link");
-      link.href = "#blog/" + encodeURIComponent(item.id);
-      link.append(el("span", "meta", item.date + "　/　" + item.category), el("strong", "", item.title), el("small", "", item.summary));
-      list.append(link);
-    }
-    if (!list.childElementCount && !blog.url) list.append(el("p", "muted", "第一篇文章正在酝酿。"));
-    panel.append(list);
-    if (blog.url) {
-      const actions = el("div", "actions");
-      actions.append(website("访问我的博客", blog.url));
-      panel.append(actions);
-    }
+    history.replaceState(null, "", "#" + topic);
+    syncRoute();
   }
 
+  const sectionContext = {
+    panel, content: window.SITE_CONTENT, el, image, button, website, paragraphs, replaceHash, returnToList
+  };
   const views = {
-    about: showAbout, motto: showMotto, music: showMusic,
-    album: route => Number.isInteger(route.photoIndex) ? viewPhoto(route.photoIndex) : showAlbum(),
-    blog: route => showBlog(route.post)
+    about: showAbout, motto: showMotto,
+    album: route => window.FinnianAlbum.render(sectionContext, route),
+    music: () => window.FinnianMusic.render(sectionContext),
+    blog: route => window.FinnianBlog.render(sectionContext, route)
   };
   function readRoute() {
     const fragment = location.hash.slice(1);
@@ -292,16 +189,35 @@
       sectionTrigger = null;
       return;
     }
+    const previousTopic = displayedTopic;
+    const returnToPost = previousTopic === "blog" && route.id === "blog" && !route.post ? displayedPostId : null;
+    if (previousTopic === "album" && route.id === "album" && !Number.isInteger(route.photoIndex)) {
+      route.focusIndex = displayedPhotoIndex;
+    }
     stopAudio();
     panel.replaceChildren();
-    photoIndex = -1;
     displayedTopic = route.id;
+    displayedPostId = route.post?.id;
+    displayedPhotoIndex = route.photoIndex;
+    dialog.dataset.topic = route.id;
+    dialog.toggleAttribute("data-detail", Number.isInteger(route.photoIndex) || Boolean(route.post));
+    for (const link of dialog.querySelectorAll(".panel-nav a")) {
+      if (link.hash === "#" + route.id) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
     panelTitle.textContent = topics.find(topic => topic.id === route.id).label;
-    views[route.id](route);
     if (!dialog.open) dialog.showModal();
+    views[route.id](route);
     dialog.scrollTop = 0;
-    const focusControl = Number.isInteger(route.photoIndex) ? panel.querySelector("button") : byId("panel-close");
-    focusControl.focus({ preventScroll: true });
+    const postLink = returnToPost && [...panel.querySelectorAll("a[href]")].find(link => link.hash === "#blog/" + encodeURIComponent(returnToPost));
+    if (postLink) postLink.focus();
+    else if (route.post) {
+      const heading = panel.querySelector("article h3, article h2, article h1");
+      if (heading) heading.tabIndex = -1;
+      (heading || byId("panel-close")).focus({ preventScroll: true });
+    } else if (Number.isInteger(route.photoIndex)) {
+      (panel.querySelector("button") || byId("panel-close")).focus({ preventScroll: true });
+    } else if (!Number.isInteger(route.focusIndex)) panelTitle.focus({ preventScroll: true });
   }
 
   function closePanel() {
@@ -311,15 +227,35 @@
   byId("panel-close").addEventListener("click", closePanel);
   dialog.addEventListener("cancel", event => { event.preventDefault(); closePanel(); });
   dialog.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const [topic, detail] = link.hash.slice(1).split("/");
+    if (topic !== displayedTopic || (topic !== "blog" && topic !== "album")) return;
+    if (!detail) {
+      if (dialog.hasAttribute("data-detail")) {
+        event.preventDefault();
+        returnToList(topic);
+      }
+      return;
+    }
+    event.preventDefault();
+    const origin = history.state?.finnianList;
+    const depth = !dialog.hasAttribute("data-detail") ? 1 : origin?.topic === topic ? origin.depth + 1 : 0;
+    history.pushState(depth ? { finnianList: { topic, depth } } : null, "", link.hash);
+    syncRoute();
+  });
+  dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closePanel();
   });
   dialog.addEventListener("keydown", event => {
-    if (displayedTopic !== "album" || photoIndex < 0 || album.length < 2) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (displayedTopic !== "album" || !dialog.hasAttribute("data-detail") || album.length < 2) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      turnPhoto(event.key === "ArrowRight" ? 1 : -1);
+      window.FinnianAlbum.turn(event.key === "ArrowRight" ? 1 : -1);
     }
   });
   // Browsers can dispatch both events for the same history navigation.

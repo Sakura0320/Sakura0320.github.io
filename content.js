@@ -29,6 +29,7 @@ window.SITE_CONTENT = {
     posts: [
       {
         id: "a-place", date: "2026-12-02", category: "建站手记",
+        cover: "./assets/tide.webp", coverAlt: "薄雾中的海岸与层叠的礁石",
         title: "在互联网上，留一个自己的角落", summary: "关于这个主页最初的想法。",
         body: [
           "一张图片放在哪儿，见面时先说哪句话，都是搭一个个人主页时才会遇到的小问题。每一个选择都让这个地方更像自己。",
@@ -37,6 +38,7 @@ window.SITE_CONTENT = {
       },
       {
         id: "after-rain", date: "2026-12-01", category: "影像笔记",
+        cover: "./assets/album/street.webp", coverAlt: "雨后街面倒映着商店的灯光",
         title: "雨后的街，为什么值得多看一眼", summary: "从路面的一小片倒影，看见同一条街的另一面。",
         body: [
           "雨一停，地面就像多出了一扇窗。路灯的位置没变，光却从脚边重新亮起来。",
@@ -45,6 +47,7 @@ window.SITE_CONTENT = {
       },
       {
         id: "between-lines", date: "2026-11-30", category: "视觉观察",
+        cover: "./assets/album/forest.webp", coverAlt: "斜射晨光中疏密相间的树干",
         title: "线条之间也有风景", summary: "把注意力从线移到留白上。",
         body: [
           "看一张线框地形时，不妨先盯住两根线之间的空隙。空隙变窄，坡面就开始转弯。空隙拉长，视线也跟着滑向远处。",

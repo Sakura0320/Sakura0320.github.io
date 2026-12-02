@@ -115,6 +115,15 @@
 .zy-entry-music .zy-entry-badge { color: #af4b69; background: linear-gradient(145deg,#fff1f1,#eeb4c6); }
 .zy-entry-blog .zy-entry-badge { color: #3975ad; background: linear-gradient(145deg,#e8f3ff,#b5d7fd); }
 .zy-gallery { margin-top: 26px; }
+.zy-gallery-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.zy-gallery-bar .zy-heading { margin: 0; }
+.zy-page .zy-all-photos { min-height: 44px; padding-inline: 6px; color: var(--zy-accent); font-size: 14px; font-weight: 600; }
+.zy-all-photos:hover { text-decoration: underline; text-underline-offset: 4px; }
+.zy-entry-badge.has-art { position: relative; isolation: isolate; height: 34px; width: 34px; padding: 2px; background: #f7f7f0; border-radius: 4px; box-shadow: 0 1px 4px #101b292e; }
+.zy-entry-badge.has-art img { width: 100%; height: 100%; border-radius: 2px; object-fit: cover; }
+.zy-entry-album .has-art::before { content: ""; position: absolute; inset: -3px 2px 2px -3px; z-index: -1; transform: rotate(-8deg); border-radius: 4px; background: #b8cdce; }
+.zy-entry-music .has-art { margin-right: 6px; transform: rotate(-4deg); }
+.zy-entry-music .has-art::before { content: ""; position: absolute; inset: 2px -8px 2px 10px; z-index: -1; border-radius: 50%; background: repeating-radial-gradient(circle,#272724 0 2px,#4c4f49 3px,#252523 4px); }
 .zy-photos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
 .zy-page .zy-photo { display: block; position: relative; border-radius: 12px; aspect-ratio: 1.62; overflow: hidden; text-align: left; background: #233846; transition: transform .2s,box-shadow .2s; }
 .zy-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }

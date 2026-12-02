@@ -1,10 +1,8 @@
 :root {
   color-scheme: dark;
-  font-family: "Helvetica Neue", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
   background: #151515;
   color: #f4f4f4;
-  --muted: #b9b9bb;
-  --line: #38383c;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
@@ -12,76 +10,83 @@ body { background: #151515; overflow: hidden; }
 button, a, input { font: inherit; -webkit-tap-highlight-color: transparent; }
 button { color: inherit; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
-button:focus-visible, a:focus-visible, audio:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 [hidden] { display: none !important; }
 #home { visibility: hidden; position: fixed; inset: 0; overflow: auto; overscroll-behavior: contain; }
 #home.visible { visibility: visible; }
 #home:focus { outline: none; }
 #panel {
-  --ink: #26384c; --muted: #506479; --line: #d9e6f0; --panel-bg: #fbfdff; --bar-bg: #f7fbfffa;
-  --button-over: #e2eef8; --edge: #c2d6e7; --focus: #1f5ba3; color-scheme: light;
-  width: min(700px, calc(100% - 36px)); max-height: min(86vh, 800px); max-height: min(86dvh, 800px);
-  padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--edge); border-radius: 16px;
-  background: var(--panel-bg); color: var(--ink); box-shadow: 0 25px 90px #08091066;
+  --ink: #252722; --muted: #62655f; --line: #dedfd7; --panel-bg: #fafaf6;
+  --bar-bg: rgb(250 250 246 / .95); --button-over: #e9ebe3; --edge: #d6d8cd; --focus: #476945;
+  --gutter: clamp(22px, 4.2vw, 49px); --bar-height: 66px;
+  color-scheme: light;
+  width: min(1060px, calc(100% - 64px)); max-width: none;
+  max-height: min(90vh, 985px); max-height: min(90dvh, 985px);
+  padding: 0; overflow: auto; overscroll-behavior: contain;
+  scroll-padding: calc(var(--bar-height) + 14px) 0 16px;
+  border: 1px solid var(--edge); border-radius: 24px;
+  background: var(--panel-bg); color: var(--ink); box-shadow: 0 32px 110px #14192350;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+#panel[data-topic="about"], #panel[data-topic="motto"] { width: min(740px, calc(100% - 64px)); }
+@media (min-width: 641px) {
+  #panel:is([data-topic="album"], [data-topic="music"], [data-topic="blog"]) {
+    margin-block: min(5dvh, 52px) auto;
+  }
 }
 body:has(#home[data-appearance="dark"]) #panel {
-  --ink: #e7eef7; --muted: #b8c6d5; --line: #3c4959; --panel-bg: #202630; --bar-bg: #232b36fa;
-  --button-over: #354051; --edge: #4d596a; --focus: #a2cfff; color-scheme: dark;
+  --ink: #eff0e8; --muted: #b6b9af; --line: #3b403a; --panel-bg: #20231f; --bar-bg: rgb(32 35 31 / .95);
+  --button-over: #353a32; --edge: #454a41; --focus: #b0cda7; color-scheme: dark;
 }
-#panel::backdrop { background: #080b1588; backdrop-filter: blur(6px); }
-#panel button:focus-visible, #panel a:focus-visible, #panel audio:focus-visible { outline-color: var(--focus); }
-.btn, .round-control { border: 1px solid var(--edge); background: transparent; color: var(--ink); }
-.btn:hover, .round-control:hover { background: var(--button-over); }
-.panel-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px clamp(18px,4vw,30px); border-bottom: 1px solid var(--line); background: var(--bar-bg); }
-.panel-bar h2 { margin: 0; font-size: 20px; font-weight: 550; }
-.round-control { width: 36px; height: 36px; border-radius: 50%; padding: 0; font: 26px/1 Arial, sans-serif; }
-#panel-content { padding: clamp(19px,4vw,32px); }
-#panel-content h3 { margin: 0 0 10px; font-size: clamp(21px, 3.3vw, 30px); font-weight: 550; line-height: 1.4; }
-#panel-content p { margin: 0 0 13px; font-size: 16px; line-height: 1.85; }
-#panel-content img { max-width: 100%; display: block; object-fit: cover; }
-.profile-id { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
-.profile-id img { border-radius: 50%; border: 2px solid #eee; width: 63px; height: 63px; }
-.profile-id h3 { margin: 0 !important; }
-.interests, .actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 18px; }
-.interests span { padding: 4px 12px; border: 1px solid var(--line); border-radius: 20px; font-size: 14px; color: var(--muted); }
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 15px; border-radius: 6px; min-height: 36px; line-height: 1.5; font-size: 14px; }
-#panel blockquote { margin: 15px 0 22px; padding: 8px 0 8px 23px; border-left: 2px solid var(--edge); font: 400 clamp(25px, 4vw, 39px)/1.6 Georgia, "Songti SC", SimSun, serif; letter-spacing: .03em; }
-.quote-source, .muted, .meta { color: var(--muted); }
-.meta { font-size: 13px; letter-spacing: .05em; line-height: 1.65; }
-.album-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(10px,2vw,17px); }
-.photo-tile, .post-link, .track-item { display: block; text-align: left; cursor: pointer; border: none; background: transparent; color: inherit; padding: 0; }
-.photo-tile { min-width: 0; }
-.photo-tile img { width: 100%; aspect-ratio: 4/5; border-radius: 6px; }
-.photo-tile span { display: block; padding-top: 10px; font-size: 15px; }
-.photo-tile:hover span, .post-link:hover strong, .track-item:hover { text-decoration: underline; text-underline-offset: 4px; }
-.photo-view { margin: 16px 0 0; }
-#panel-content .photo-view img { width: 100%; max-height: 46vh; object-fit: contain; background: #101012; }
-.photo-view figcaption { margin-top: 13px; color: var(--muted); line-height: 1.65; font-size: 14px; }
-.photo-view figcaption strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: 18px; }
-.photo-controls { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 22px; }
-.track { display: grid; grid-template-columns: 130px minmax(0,1fr); align-items: center; gap: 22px; }
-.track img { width: 130px; aspect-ratio: 1; border-radius: 6px; }
-.track.no-cover { grid-template-columns: 1fr; }
-.track audio { width: 100%; margin-top: 4px; }
-.track-list { margin: 25px 0 0; padding: 0; list-style: none; }
-.track-item { border-top: 1px solid var(--line); padding: 10px 0; width: 100%; }
-.track-item[aria-current=true] { color: var(--ink); font-weight: 700; }
-.track-item span { color: var(--muted); margin-left: 10px; font-size: 13px; font-weight: 400; }
-.posts { display: grid; }
-.post-link { width: 100%; border-bottom: 1px solid var(--line); padding: 15px 0; }
-.post-link:first-child { padding-top: 0; }
-.post-link strong, .post-link small { display: block; }
-.post-link strong { font-size: 19px; line-height: 1.6; margin: 3px 0; font-weight: 550; }
-.post-link small { color: var(--muted); font-size: 14px; line-height: 1.65; }
-.article { margin-top: 20px; }
-.article .meta { display: block; margin-bottom: 8px; }
-.article p { color: var(--ink); }
+#panel::backdrop { background: rgb(16 22 31 / .56); backdrop-filter: blur(9px); }
+#panel :focus-visible { outline-color: var(--focus); }
+.panel-bar {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center;
+  min-height: var(--bar-height); gap: 16px; padding: 8px var(--gutter);
+  background: var(--bar-bg); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+}
+.panel-signature { display: flex; align-items: center; gap: 9px; margin-right: auto; min-width: 0; }
+.panel-signature img { flex: none; border-radius: 7px; }
+.panel-signature span { font: 400 17px/1.6 "Finnian Pacifico", cursive; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.panel-nav { display: flex; align-items: center; gap: 2px; }
+.panel-nav a { display: inline-grid; place-items: center; min-height: 42px; padding: 0 14px; border-radius: 22px; font-size: 14px; font-weight: 580; color: var(--muted); }
+.panel-nav a:hover, .round-control:hover, .btn:hover { background: var(--button-over); color: var(--ink); }
+.panel-nav a[aria-current] { background: var(--ink); color: var(--panel-bg); }
+.round-control { flex: none; position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: none; background: transparent; border-radius: 50%; color: var(--ink); }
+.round-control span { display: grid; place-content: center; width: 30px; height: 30px; border: 1px solid var(--edge); border-radius: 50%; font: 23px/1 Arial,sans-serif; }
+#panel-title { margin: 0; padding: clamp(24px,3.7vw,40px) var(--gutter) 0; font-size: clamp(33px,4.8vw,54px); font-weight: 700; line-height: 1.15; letter-spacing: -.055em; overflow-wrap: anywhere; }
+#panel-title:focus, #panel article [tabindex="-1"]:focus { outline: none; }
+#panel[data-detail] #panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
+#panel-content { padding: clamp(20px,2.8vw,30px) var(--gutter) clamp(28px,4.4vw,50px); overflow-wrap: anywhere; }
+#panel-content img { display: block; max-width: 100%; }
+#panel-content :where(p) { margin: 0; line-height: 1.75; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border: 1px solid var(--edge); background: transparent; color: var(--ink); border-radius: 22px; min-height: 44px; font-size: 14px; }
+.muted, .meta { color: var(--muted); }
+.profile-id { display: flex; align-items: center; gap: 18px; margin: 2px 0 24px; }
+.profile-id img { border-radius: 18px; width: 82px; height: 82px; object-fit: cover; }
+.profile-id h3 { margin: 0; font-size: 30px; line-height: 1.4; }
+.profile-signature { font: 18px/1.5 "Finnian Pacifico", cursive; color: var(--muted); }
+.profile-story { border-top: 1px solid var(--line); padding-top: 20px; font-size: 17px; }
+.profile-story p + p { margin-top: 12px; }
+.interests, .actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 20px; }
+.interests span { padding: 5px 13px; background: var(--button-over); border-radius: 20px; font-size: 14px; }
+#panel blockquote { margin: 6px 0 12px; padding: 12px 0 14px 20px; border-left: 3px solid var(--focus); font: 500 clamp(24px,4vw,39px)/1.65 Georgia, "Songti SC", SimSun, serif; }
+.quote-source { color: var(--muted); text-align: end; }
 .noscript { position: fixed; inset: 15%; line-height: 1.8; }
-@media(max-width:540px) {
-  #panel { width: calc(100% - 24px); max-height: 90dvh; }
-  .album-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .photo-tile img { aspect-ratio: 4/3; }
-  .track { grid-template-columns: 1fr; gap: 15px; }
-  .track img { width: min(60%,200px); }
+@media (prefers-reduced-motion: no-preference) {
+  #panel[open] { animation: panel-arrive .26s cubic-bezier(.2,.7,.2,1) both; }
+  #panel[open]::backdrop { animation: veil-arrive .2s ease-out; }
+  @keyframes panel-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes veil-arrive { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (max-width: 640px) {
+  #panel, #panel[data-topic="about"], #panel[data-topic="motto"] {
+    --gutter: clamp(16px,5.3vw,28px); --bar-height: 56px;
+    width: 100%; height: 100%; height: 100dvh; max-height: 100%; max-height: 100dvh;
+    margin: 0; border: 0; border-radius: 0;
+  }
+  .panel-bar { gap: 5px; padding: max(5px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) 5px max(var(--gutter),env(safe-area-inset-left)); }
+  .panel-nav a { min-height: 44px; padding-inline: clamp(9px,3vw,15px); }
+  #panel-content { padding-bottom: max(30px,env(safe-area-inset-bottom)); }
 }
 

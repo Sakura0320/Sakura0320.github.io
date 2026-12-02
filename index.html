@@ -10,11 +10,17 @@
   <link rel="stylesheet" href="./vendor/simon/intro.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./themes/zyyo/theme.css">
+  <link rel="stylesheet" href="./sections/album.css">
+  <link rel="stylesheet" href="./sections/music.css">
+  <link rel="stylesheet" href="./sections/blog.css">
   <script defer src="./content.js"></script>
   <script defer src="./vendor/simon/anime.min.js"></script>
   <script defer src="./vendor/simon/background.js"></script>
   <script defer src="./vendor/simon/intro.js"></script>
   <script defer src="./themes/zyyo/theme.js"></script>
+  <script defer src="./sections/album.js"></script>
+  <script defer src="./sections/music.js"></script>
+  <script defer src="./sections/blog.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
@@ -23,7 +29,14 @@
     <section id="home" aria-label="个人主页" tabindex="-1" inert></section>
   </main>
   <dialog id="panel" aria-labelledby="panel-title">
-    <header class="panel-bar"><h2 id="panel-title"></h2><button type="button" id="panel-close" class="round-control" aria-label="关闭栏目">×</button></header>
+    <header class="panel-bar">
+      <div class="panel-signature"><img src="./assets/monogram.svg" alt="" width="26" height="26"><span id="panel-owner"></span></div>
+      <nav class="panel-nav" aria-label="浏览栏目">
+        <a href="#album">相册</a><a href="#music">音乐</a><a href="#blog">博客</a>
+      </nav>
+      <button type="button" id="panel-close" class="round-control" aria-label="关闭栏目" title="关闭栏目（Esc）"><span aria-hidden="true">×</span></button>
+    </header>
+    <h2 id="panel-title" tabindex="-1"></h2>
     <div id="panel-content"></div>
   </dialog>
   <noscript>
