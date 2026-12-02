@@ -40,6 +40,25 @@
     img.decoding = "async";
     return img;
   }
+  function mountScenery(page, settings) {
+    const src = settings?.image;
+    if (typeof src !== "string" || !src.trim()) return;
+    const scenery = el("div", "zy-scenery");
+    scenery.setAttribute("aria-hidden", "true");
+    const image = el("img");
+    image.alt = "";
+    image.decoding = "async";
+    if (settings.position) image.style.setProperty("--photo-position", settings.position);
+    if (settings.mobilePosition) image.style.setProperty("--photo-mobile-position", settings.mobilePosition);
+    image.addEventListener("error", () => {
+      scenery.remove();
+      page.classList.remove("has-photo");
+    }, { once: true });
+    scenery.append(image);
+    page.append(scenery);
+    page.classList.add("has-photo");
+    image.src = src.trim();
+  }
   function button(className, action) {
     const item = el("button", className);
     item.type = "button";
@@ -126,6 +145,7 @@
       return control;
     };
     const page = el("div", "zy-page");
+    mountScenery(page, content.homeBackground);
     const layout = el("div", "zy-layout");
     const side = el("aside", "zy-side");
     const portrait = sectionButton("about", "zy-portrait");
@@ -212,7 +232,9 @@
       cards.append(card);
     }
     directory.append(cards);
-    body.append(header, pixels, directory);
+    const shelf = el("div", "zy-shelf");
+    shelf.append(pixels, directory);
+    body.append(header, shelf);
     if (album.length) {
       const gallery = el("section", "zy-gallery");
       const galleryBar = el("div", "zy-gallery-bar");
@@ -229,7 +251,7 @@
         photos.append(item);
       });
       gallery.append(photos);
-      body.append(gallery);
+      shelf.append(gallery);
     }
     const footer = el("footer", "zy-footer", "© " + new Date().getFullYear() + " " + profile.englishName);
     layout.append(side, body);

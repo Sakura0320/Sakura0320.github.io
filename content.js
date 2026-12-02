@@ -1,5 +1,11 @@
 // 修改个人内容后保存并刷新。相对路径均以 dist/index.html 为起点。
 window.SITE_CONTENT = {
+  // PRESS START 后的主页背景。两个百分比依次控制左右、上下取景。
+  homeBackground: {
+    image: "./assets/backgrounds/seaside.webp",
+    position: "50% 52%",
+    mobilePosition: "56% 50%"
+  },
   profile: {
     name: "扶安", englishName: "Finnian",
     avatar: "./assets/album/forest.webp", avatarAlt: "用作头像的林间晨光",
