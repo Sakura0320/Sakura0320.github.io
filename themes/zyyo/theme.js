@@ -12,7 +12,8 @@
     moon: "M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z",
     sun: "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5",
     tag: "M3 4h7l10 10-6 6L3 10z M7 7h.01",
-    clock: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2"
+    clock: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2",
+    coast: "M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2 M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"
   };
 
   function icon(kind) {
@@ -40,7 +41,7 @@
     img.decoding = "async";
     return img;
   }
-  function mountScenery(page, settings) {
+  function mountScenery(page, toolbar, settings) {
     const src = settings?.image;
     if (typeof src !== "string" || !src.trim()) return;
     const scenery = el("div", "zy-scenery");
@@ -50,6 +51,21 @@
     image.decoding = "async";
     if (settings.position) image.style.setProperty("--photo-position", settings.position);
     if (settings.mobilePosition) image.style.setProperty("--photo-mobile-position", settings.mobilePosition);
+    const place = settings.location?.place?.trim();
+    if (place) {
+      image.addEventListener("load", () => {
+        const mark = el("p", "zy-postmark");
+        const seal = el("span", "zy-postmark-seal");
+        seal.setAttribute("aria-hidden", "true");
+        seal.append(icon("coast"));
+        const caption = el("span", "zy-postmark-caption");
+        caption.append(el("span", "zy-postmark-context", "背景照片拍摄于"), el("strong", "", place));
+        const detail = settings.location.detail?.trim();
+        if (detail) caption.append(el("span", "zy-postmark-detail", detail));
+        mark.append(seal, caption);
+        toolbar.append(mark);
+      }, { once: true });
+    }
     image.addEventListener("error", () => {
       scenery.remove();
       page.classList.remove("has-photo");
@@ -145,7 +161,6 @@
       return control;
     };
     const page = el("div", "zy-page");
-    mountScenery(page, content.homeBackground);
     const layout = el("div", "zy-layout");
     const side = el("aside", "zy-side");
     const portrait = sectionButton("about", "zy-portrait");
@@ -198,6 +213,7 @@
     again.setAttribute("aria-label", "重看开场");
     again.append(icon("replay"));
     toolbar.append(toggle, again);
+    mountScenery(page, toolbar, content.homeBackground);
     header.append(title, introLine, mottoLine, toolbar);
     const pixels = el("div", "zy-pixels");
     const canvas = el("canvas");
