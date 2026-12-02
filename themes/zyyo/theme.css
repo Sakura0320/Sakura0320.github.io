@@ -1,0 +1,150 @@
+@font-face {
+  font-family: "Finnian Pacifico";
+  src: url("../shared/Pacifico-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.zy-page {
+  --zy-ink: #202d49;
+  --zy-muted: #536681;
+  --zy-panel: rgba(255,255,255,.69);
+  --zy-border: rgba(255,255,255,.85);
+  --zy-accent: #704bcc;
+  --zy-highlight: #e4e1ff;
+  --zy-chip: #e5eefb;
+  --zy-shadow: 0 5px 22px rgba(69,100,154,.055);
+  min-height: 100%;
+  color-scheme: light;
+  color: var(--zy-ink);
+  background: radial-gradient(ellipse at 97% 0%,#f9f8ff 0%,transparent 62%),linear-gradient(118deg,#c6e0fb 0%,#e5effb 48%,#f1f1fc 100%);
+  font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.55;
+}
+.zy-page.zy-night {
+  --zy-ink: #eff1fa;
+  --zy-muted: #bdc7e2;
+  --zy-panel: rgba(40,43,68,.74);
+  --zy-border: rgba(184,187,236,.14);
+  --zy-accent: #c0a7ff;
+  --zy-highlight: #343056;
+  --zy-chip: #343850;
+  --zy-shadow: 0 5px 22px rgba(0,0,0,.12);
+  color-scheme: dark;
+  background: radial-gradient(ellipse at 92% 8%,#302c49 0%,transparent 57%),linear-gradient(125deg,#152438,#1b1e31 62%,#27243d);
+}
+.zy-page *, .zy-page *::before, .zy-page *::after { box-sizing: border-box; }
+.zy-page button {
+  font: inherit; color: inherit; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer;
+}
+.zy-page button:focus-visible { outline: 2px solid var(--zy-accent); outline-offset: 4px; }
+.zy-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 205px minmax(0,1fr);
+  align-items: start;
+  gap: clamp(32px,4.4vw,68px);
+  padding: clamp(38px,5.5vh,74px) clamp(24px,4.5vw,68px) 30px;
+}
+.zy-side { display: flex; flex-direction: column; gap: 13px; min-width: 0; position: sticky; top: 24px; }
+.zy-page .zy-portrait {
+  width: 144px; height: 144px; align-self: center; padding: 4px; border-radius: 50%;
+  background: linear-gradient(125deg,#fff 3%,#b3a7fb 37%,#a1dce0 87%,#fff 100%);
+  box-shadow: 0 8px 28px #41608a2a; transition: transform .2s;
+  margin: 2px 0 8px;
+}
+.zy-portrait:hover { transform: rotate(-3deg); }
+.zy-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.zy-page .zy-side-card, .zy-page .zy-tool, .zy-page .zy-entry {
+  background: var(--zy-panel); border: 1px solid var(--zy-border); box-shadow: var(--zy-shadow);
+}
+.zy-page .zy-side-card { border-radius: 14px; padding: 16px 18px; }
+.zy-page .zy-identity { display: grid; grid-template-columns: 1fr auto; text-align: left; align-items: center; gap: 0 7px; }
+.zy-identity strong { font-size: 23px; line-height: 1.35; letter-spacing: -.04em; }
+.zy-identity span { font-size: 14px; color: var(--zy-muted); grid-row: 2; letter-spacing: .04em; }
+.zy-identity .zy-icon { grid-column: 2; grid-row: 1 / 3; color: var(--zy-accent); }
+.zy-icon { width: 21px; height: 21px; flex: none; display: inline-block; vertical-align: middle; }
+.zy-heading { display: flex; align-items: center; gap: 10px; color: var(--zy-ink); margin: 0 0 14px; font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -.025em; }
+.zy-heading .zy-icon { color: var(--zy-accent); }
+.zy-side .zy-heading { font-size: 15px; gap: 7px; margin-bottom: 12px; }
+.zy-side .zy-heading .zy-icon { width: 16px; height: 16px; }
+.zy-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.zy-tags span { background: var(--zy-chip); color: var(--zy-muted); font-size: 13px; border-radius: 7px; padding: 3px 8px; }
+.zy-timeline { list-style: none; margin: 0; padding: 0 0 0 5px; }
+.zy-timeline li { position: relative; border-left: 1px solid #a8b9ce; padding: 0 0 16px 12px; }
+.zy-timeline li:last-child { padding-bottom: 1px; }
+.zy-timeline li::before { content: ""; position: absolute; left: -4px; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: #b9c3d3; }
+.zy-timeline li:first-child::before { background: #4cb589; box-shadow: 0 0 0 3px #50bd8f22; }
+.zy-timeline button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 3px; }
+.zy-timeline button:hover span { color: var(--zy-accent); }
+.zy-timeline time { font: 12px/1.45 ui-monospace, Consolas, monospace; color: var(--zy-muted); }
+.zy-timeline span { font-size: 14px; line-height: 1.5; }
+.zy-body { min-width: 0; }
+.zy-header { margin: 0; }
+.zy-welcome { margin: 0 0 8px; font-size: clamp(38px,4.75vw,70px); line-height: 1.36; font-weight: 750; letter-spacing: -.061em; overflow-wrap: anywhere; }
+.zy-signature { font: 400 1em/1.38 "Finnian Pacifico", cursive; letter-spacing: -.03em; color: #765dbb; background: linear-gradient(105deg,#a440c3 2%,#d55381 46%,#6582dd 78%,#238eab); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding-right: .12em; }
+.zy-night .zy-signature { background-image: linear-gradient(105deg,#d48bff,#ed9cae 46%,#87b7ff 78%,#75dcda); }
+.zy-page .zy-intro, .zy-page .zy-motto { display: flex; align-items: flex-start; gap: 8px; text-align: left; font-size: 16px; width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
+.zy-intro .zy-icon, .zy-motto .zy-icon { width: 17px; height: 17px; margin-top: 4px; color: var(--zy-accent); }
+.zy-page .zy-motto { margin-top: 7px; }
+.zy-motto span { color: var(--zy-accent); background: var(--zy-highlight); border-radius: 4px; padding: 0 6px; }
+.zy-intro:hover span, .zy-motto:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.zy-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 20px; }
+.zy-page .zy-tool { padding: 8px; display: inline-flex; justify-content: center; align-items: center; height: 38px; gap: 7px; border-radius: 9px; }
+.zy-tool .zy-icon { width: 18px; height: 18px; }
+.zy-tool:hover { color: var(--zy-accent); }
+.zy-pixels { width: min(100%,720px); margin: 24px 0 25px; }
+.zy-pixels canvas { width: 100%; height: 84px; display: block; }
+.zy-cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+.zy-page .zy-entry {
+  text-align: left; border-radius: 13px; padding: 15px 12px; min-height: 90px;
+  display: flex; gap: 4px; align-items: center; justify-content: space-between; transition: transform .2s,box-shadow .2s;
+}
+.zy-entry:hover, .zy-photo:hover { transform: translateY(-3px); box-shadow: 0 7px 22px #1f29451b; }
+.zy-entry-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.zy-entry strong { font-size: 16px; font-weight: 650; line-height: 1.4; }
+.zy-entry small { font-size: 12px; color: var(--zy-muted); overflow-wrap: anywhere; }
+.zy-entry-badge {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px;
+  border-radius: 12px; color: #694dc0; border: 1px solid #ffffff80; background: linear-gradient(145deg,#f3ecff,#d0bcff); transform: rotate(-6deg);
+}
+.zy-entry-badge .zy-icon { width: 21px; height: 21px; }
+.zy-entry-album .zy-entry-badge { color: #287c67; background: linear-gradient(145deg,#e2fff0,#a1ddc3); }
+.zy-entry-music .zy-entry-badge { color: #af4b69; background: linear-gradient(145deg,#fff1f1,#eeb4c6); }
+.zy-entry-blog .zy-entry-badge { color: #3975ad; background: linear-gradient(145deg,#e8f3ff,#b5d7fd); }
+.zy-gallery { margin-top: 26px; }
+.zy-photos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.zy-page .zy-photo { display: block; position: relative; border-radius: 12px; aspect-ratio: 1.62; overflow: hidden; text-align: left; background: #233846; transition: transform .2s,box-shadow .2s; }
+.zy-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.zy-photo::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent,#111621ac); }
+.zy-photo span { color: #fff; position: absolute; left: 12px; bottom: 8px; z-index: 1; font-size: 14px; font-weight: 600; }
+.zy-footer { text-align: center; font-size: 12px; color: var(--zy-muted); padding: 8px 15px 20px; }
+@media (max-width:1050px) {
+  .zy-layout { grid-template-columns: 172px minmax(0,1fr); gap: 27px; padding-inline: 27px; }
+  .zy-page .zy-entry { padding: 12px 9px; }
+  .zy-entry-badge { width: 28px; height: 30px; border-radius: 9px; }
+  .zy-entry-badge .zy-icon { width: 18px; }
+}
+@media (max-width:840px) { .zy-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } .zy-page .zy-entry { min-height: 73px; padding: 12px 16px; } }
+@media (max-width:680px) {
+  .zy-layout { display: block; padding: 23px max(18px,env(safe-area-inset-left)) 24px; }
+  .zy-side { flex-direction: row; align-items: center; gap: 12px; position: static; margin-bottom: 8px; }
+  .zy-page .zy-portrait { margin: 0; width: 62px; height: 62px; padding: 2px; }
+  .zy-side .zy-side-card:not(.zy-identity) { display: none; }
+  .zy-page .zy-identity { border: none; background: none; box-shadow: none; padding: 0; gap: 0 6px; }
+  .zy-identity strong { font-size: 20px; }
+  .zy-identity .zy-icon { width: 15px; height: 15px; }
+  .zy-identity span { font-size: 12px; }
+  .zy-welcome { font-size: clamp(35px,8.4vw,52px); margin-bottom: 8px; }
+  .zy-page .zy-intro, .zy-page .zy-motto { font-size: 15px; }
+  .zy-pixels { margin-block: 18px 22px; }
+  .zy-tools { margin-top: 14px; }
+  .zy-heading { margin-bottom: 10px; font-size: 18px; }
+  .zy-gallery { margin-top: 21px; }
+  .zy-photos { gap: 7px; }
+  .zy-page .zy-photo { aspect-ratio: .95; border-radius: 8px; }
+  .zy-photo span { left: 6px; bottom: 5px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .zy-page *, .zy-page *::before, .zy-page *::after { transition: none !important; } }

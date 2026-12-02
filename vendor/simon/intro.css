@@ -1,0 +1,162 @@
+/* Original opening typography, keyframes and layout from SimonAKing/HomePage,
+   revision 19b9016. Scoped and adapted on 2026-12-02. See NOTICE.md. */
+.simon-intro {
+  --intro-height: 100vh;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  font-family: "Comic Sans MS", "Helvetica Neue", "Microsoft Yahei", -apple-system, sans-serif;
+  font-size: 20px;
+  touch-action: none;
+  user-select: none;
+}
+@supports (height: 100dvh) { .simon-intro { --intro-height: 100dvh; } }
+.simon-intro[hidden] { display: none !important; }
+html:has(.simon-intro:not([hidden])) { overflow: hidden; }
+.simon-intro .content-intro { position: relative; width: 100%; height: calc(2 * var(--intro-height)); }
+.simon-intro .content-inner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: var(--intro-height);
+  background: #1e1f21 url("./still.webp") center center / cover no-repeat;
+}
+.simon-intro canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.simon-intro .wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.simon-intro .fade { opacity: 0; transition: transform 1s, opacity 1s; transform: translateY(200px); }
+.simon-intro .fade.in { opacity: 1; transform: none; }
+.simon-intro .content-title {
+  color: white;
+  font-family: inherit;
+  font-size: 4.7em;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  margin: .8em 16px .3em;
+  animation: whiteShadow 1.5s ease-in-out infinite alternate;
+  text-shadow: #452d2d 0 0 1px, #fffffb 0 0 1px, #fffffb 0 0 2px;
+}
+@keyframes whiteShadow {
+  from { text-shadow: 0 0 1px #fff,0 0 2px #fff,0 0 3px #fff,0 0 5px #333,0 0 8px #333,0 0 9px #333,0 0 10px #333,0 0 15px #333; }
+  to { text-shadow: 0 0 .5px #fff,0 0 1px #fff,0 0 1.5px #fff,0 0 2px #333,0 0 4px #333,0 0 5px #333,0 0 6px #333,0 0 8px #333; }
+}
+.simon-intro .content-subtitle {
+  color: white;
+  font-family: inherit;
+  font-size: 1.2em;
+  font-weight: 200;
+  margin: 1em 18px 2em;
+  line-height: normal;
+  letter-spacing: normal;
+  text-shadow: 0 0 4px white;
+}
+.simon-intro .content-subtitle span { animation: letter-glow .7s ease both; animation-delay: var(--letter-delay); }
+@keyframes letter-glow {
+  0% { opacity: 0; text-shadow: 0 0 1px rgba(255,255,255,.1); }
+  66% { opacity: 1; text-shadow: 0 0 20px rgba(255,255,255,.9); }
+  77% { opacity: 1; }
+  100% { opacity: .7; text-shadow: 0 0 20px rgba(255,255,255,.2); }
+}
+.simon-intro .enter {
+  appearance: none;
+  border: 0;
+  padding: 6px 12px;
+  margin: -6px 0;
+  color: #fff;
+  font: inherit;
+  font-size: .8em;
+  letter-spacing: 3px;
+  white-space: pre;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all .4s;
+  position: relative;
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s linear infinite;
+  text-shadow: 0 0 10px rgba(255,255,255,.3);
+}
+@keyframes shimmer {
+  0% { background-position: 200% center; text-shadow: 0 0 10px rgba(255,255,255,.3); }
+  50% { text-shadow: 0 0 20px rgba(255,255,255,.6); }
+  100% { background-position: -200% center; text-shadow: 0 0 10px rgba(255,255,255,.3); }
+}
+.simon-intro .enter:focus-visible, .simon-intro a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.simon-intro .intro-shortcuts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  max-width: calc(100% - 24px);
+  font: 14px/1.5 "Microsoft Yahei", sans-serif;
+  margin: 25px 0 0;
+}
+.simon-intro .intro-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: #fff;
+  opacity: .84;
+  text-decoration: none;
+  text-shadow: 0 1px 5px #232327;
+}
+.simon-intro .intro-shortcuts a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.simon-intro .github-corner { position: absolute; right: 0; top: 0; width: 80px; height: 80px; color: #fff; }
+.simon-intro .github-corner:hover .octo-arm { animation: octocat-wave 560ms ease-in-out; }
+@keyframes octocat-wave { 0%,100% {transform:rotate(0)} 20%,60% {transform:rotate(-25deg)} 40%,80% {transform:rotate(10deg)} }
+.simon-intro .arrow { position: absolute; left: 49.5%; top: 95%; transform: translate3d(-50%,0,0); }
+.simon-intro .arrow-1 { animation: arrow-movement 2s ease-in-out infinite; }
+.simon-intro .arrow-2 { animation: arrow-movement 2s 1s ease-in-out infinite; }
+.simon-intro .arrow::before,.simon-intro .arrow::after {
+  background: #fff; content: ""; display: block; height: 3px;
+  position: absolute; top: 0; left: 0; width: 13px; box-shadow: 1px 1px 20px 0 #fff;
+}
+.simon-intro .arrow::before { transform: rotate(45deg) translateX(-10%); transform-origin: top left; }
+.simon-intro .arrow::after { transform: rotate(-45deg) translateX(10%); transform-origin: top right; }
+.simon-intro .arrow-target { position: absolute; left: calc(50% - 24px); bottom: 1%; width: 48px; height: 48px; cursor: pointer; }
+@keyframes arrow-movement { 0%{opacity:0;top:92%} 70%{opacity:1} 100%{opacity:0} }
+.simon-intro .shape-wrap { position: relative; z-index: 0; margin-top: -5px; background: transparent; }
+.simon-intro .shape { height: var(--intro-height); width: 100%; display: block; background: transparent; }
+.simon-intro .shape path { fill: #151515; }
+@media (max-width:1024px) { .simon-intro .content-subtitle {font-size:1em;} }
+@media (max-width:800px) { .simon-intro .content-title { font-size: 2em; } }
+@media (max-width:500px) {
+  .simon-intro .github-corner .octo-arm { animation: octocat-wave 560ms ease-in-out; }
+  .simon-intro .intro-shortcuts { gap: 0 11px; }
+}
+@media (max-height:430px) {
+  .simon-intro .content-title { font-size: 2em; margin-top: 0; }
+  .simon-intro .content-subtitle { margin: .4em 12px 1em; }
+  .simon-intro .intro-shortcuts { margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .simon-intro *, .simon-intro *::before, .simon-intro *::after { animation: none !important; transition: none !important; }
+  .simon-intro .fade { opacity: 1; transform: none; }
+  .simon-intro .enter { -webkit-text-fill-color: #fff; }
+  .simon-intro .arrow-2 { display: none; }
+}
