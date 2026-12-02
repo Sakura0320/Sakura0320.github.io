@@ -189,12 +189,12 @@
       const recent = el("div", "zy-side-card zy-recent");
       recent.append(heading("clock", "最近更新"));
       const timeline = el("ol", "zy-timeline");
-      const latest = [...blog.posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+      const latest = window.FinnianPosts.newestFirst(blog.posts).slice(0, 3);
       for (const post of latest) {
         const li = el("li");
         const item = sectionButton("blog", "", { postId: post.id });
         const date = el("time", "", post.date.replaceAll("-", "."));
-        date.dateTime = post.date;
+        date.dateTime = post.time ? post.date + "T" + post.time : post.date;
         item.append(date, el("span", "", post.title));
         li.append(item);
         timeline.append(li);

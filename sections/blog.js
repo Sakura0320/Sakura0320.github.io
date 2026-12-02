@@ -7,17 +7,17 @@
     const meta = el("div", "journal-meta");
     if (post.category) meta.append(el("span", "journal-category", post.category));
     if (post.date) {
-      const date = el("time", "", post.date.replaceAll("-", "."));
-      date.dateTime = post.date;
+      const date = el("time", "", [post.date.replaceAll("-", "."), post.time].filter(Boolean).join(" "));
+      date.dateTime = post.time ? post.date + "T" + post.time : post.date;
       meta.append(date);
     }
     return meta;
   }
 
-  function addCover(ctx, parent, post, eager) {
-    if (!post.cover) return;
+  function addCover(ctx, parent, cover, eager) {
+    if (!cover) return;
     const frame = ctx.el("div", "journal-cover");
-    const img = ctx.image(post.cover, post.coverAlt || "");
+    const img = ctx.image(cover.src, cover.alt || "");
     img.loading = eager ? "eager" : "lazy";
     img.decoding = "async";
     img.addEventListener("error", () => {
@@ -51,7 +51,7 @@
     const link = el("a", featured ? "journal-lead" : "journal-row");
     link.href = postUrl(post);
     link.setAttribute("aria-label", "阅读「" + post.title + "」");
-    addCover(ctx, link, post, eager);
+    addCover(ctx, link, window.FinnianPosts.previewImage(post), eager);
     const copy = el("div", "journal-copy");
     copy.append(metadata(el, post), headline(el, post.title));
     if (post.summary) copy.append(el("p", "journal-summary", post.summary));
@@ -97,10 +97,38 @@
     header.append(metadata(el, post), headline(el, post.title));
     if (post.summary) header.append(el("p", "journal-summary", post.summary));
     article.append(back, header);
-    addCover(ctx, article, post, true);
+    if (post.cover && !post.media?.some(item => item.src === post.cover)) {
+      addCover(ctx, article, { src: post.cover, alt: post.coverAlt }, true);
+    }
 
     const body = el("div", "journal-prose");
-    paragraphs(body, post.body);
+    paragraphs(body, post.body || []);
+    if (post.media?.length) {
+      const gallery = el("ol", "journal-gallery");
+      gallery.setAttribute("aria-label", "文章照片与视频");
+      for (const [i, item] of post.media.entries()) {
+        const frame = el("li");
+        if (item.type === "video") {
+          const video = el("video");
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "none";
+          video.src = item.src;
+          video.setAttribute("aria-label", item.alt || "视频 " + (i + 1));
+          frame.append(video);
+        } else {
+          const link = website("", item.src, "journal-photo");
+          link.setAttribute("aria-label", item.alt ? "查看原图：" + item.alt : "查看第 " + (i + 1) + " 张原图");
+          const img = ctx.image(item.src, item.alt || "");
+          img.loading = "lazy";
+          img.decoding = "async";
+          link.append(img);
+          frame.append(link);
+        }
+        gallery.append(frame);
+      }
+      body.append(gallery);
+    }
     if (post.url) {
       const original = website("阅读原文", post.url, "journal-outside");
       original.append(arrow(el, "out"));
@@ -122,7 +150,7 @@
   }
 
   function render(ctx, route = {}) {
-    const posts = [...ctx.content.blog.posts].sort((a, b) => b.date.localeCompare(a.date));
+    const posts = window.FinnianPosts.newestFirst(ctx.content.blog.posts);
     ctx.panel.replaceChildren(route.post ? reader(ctx, route.post, posts) : listing(ctx, posts));
   }
 

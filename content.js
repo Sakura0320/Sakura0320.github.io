@@ -125,6 +125,338 @@ window.SITE_CONTENT = {
           "看一张线框地形时，不妨先盯住两根线之间的空隙。空隙变窄，坡面就开始转弯。空隙拉长，视线也跟着滑向远处。",
           "同样的事情也发生在文字之间。一行字后面多留一点空间，读到这里的人就多了一次呼吸的机会。"
         ]
+      },
+      {
+        "id": "moments-2026-10-05",
+        "date": "2026-10-05",
+        "time": "18:24",
+        "category": "朋友圈",
+        "title": "故地重游 ≈ 刻舟求剑",
+        "summary": "",
+        "body": [
+          "故地重游 ≈ 刻舟求剑",
+          "发布地点　秦皇岛市·金梦海湾"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-10-05/01.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-10-05/02.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-10-05/03.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-10-05/04.jpg"
+          }
+        ]
+      },
+      {
+        "id": "moments-2026-07-05",
+        "date": "2026-07-05",
+        "time": "19:15",
+        "category": "朋友圈",
+        "title": "“你的影子被日落拉长，思念在很远的地方。",
+        "summary": "“你的影子被日落拉长，思念在很远的地方。轻轻歌唱年少的轻狂，你的发香在过去的长廊，静静地飘荡。”🎵 耳机里爱琴海一遍又一遍播放着，这首歌带给我的感觉就像是小时候的稻香、夜…",
+        "body": [
+          "“你的影子被日落拉长，思念在很远的地方。轻轻歌唱年少的轻狂，你的发香在过去的长廊，静静地飘荡。”🎵",
+          "",
+          "耳机里爱琴海一遍又一遍播放着，这首歌带给我的感觉就像是小时候的稻香、夜曲、听妈妈的话那些经典的歌，真是杰伦专辑里少有的曾经的感觉。",
+          "",
+          "在爱琴海岸边走着，好像回到三年前看完周杰伦的演唱会时，走在太原的街头一样。好玩的是当时为了省钱并没有住酒店，而是去了一家24小时的米粉店，和店里的老奶奶聊了一晚上。",
+          "",
+          "即使那时我并没有听懂她说的方言，就像现在听不懂这里热情大叔的土耳其话一样",
+          "发布地点　希腊·Χίου·Χίος/Σύλλογος Φίλοι Οινουσσών"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-05/01.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-05/02.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-05/03.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-05/04.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-05/05.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-05/06.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-05/07.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-05/08.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-05/09.jpg"
+          }
+        ]
+      },
+      {
+        "id": "moments-2026-07-04",
+        "date": "2026-07-04",
+        "time": "18:04",
+        "category": "朋友圈",
+        "title": "以前地理学的不好，我总是无法想象一个未知的地方，分析自己从未…",
+        "summary": "以前地理学的不好，我总是无法想象一个未知的地方，分析自己从未见过的气候，只能生硬地记下来小手册上的知识点去考试。 多年后来到这里，真正感受课本上说过的地中海气候，发现地理…",
+        "body": [
+          "以前地理学的不好，我总是无法想象一个未知的地方，分析自己从未见过的气候，只能生硬地记下来小手册上的知识点去考试。",
+          "",
+          "多年后来到这里，真正感受课本上说过的地中海气候，发现地理也是一个很浪漫的学科，想起黑塞说的，全世界的水都会重逢，北冰洋与尼罗河会在湿云中交融，他地理应该学的不错。",
+          "",
+          "只可惜当时学了很多，但真正坐在海岸边，看着眼前的不一样的蓝色时，只知道地中海的风很温柔",
+          "发布地点　土耳其·Manavgat"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-04/01.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-04/02.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-04/03.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-04/04.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-04/05.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-04/06.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-04/07.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-04/08.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-04/09.jpg"
+          }
+        ]
+      },
+      {
+        "id": "moments-2026-07-02",
+        "date": "2026-07-02",
+        "time": "18:00",
+        "category": "朋友圈",
+        "title": "迎着阳光盛大逃亡",
+        "summary": "",
+        "body": [
+          "迎着阳光盛大逃亡",
+          "发布地点　土耳其·Merkez·Sunrise Point"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-02/01.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-02/02.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-02/03.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-07-02/04.jpg"
+          }
+        ]
+      },
+      {
+        "id": "moments-2026-06-30",
+        "date": "2026-06-30",
+        "time": "16:19",
+        "category": "朋友圈",
+        "title": "“其实回到当初的时候，我们还是会做同样的选择，现在回过头看可…",
+        "summary": "“其实回到当初的时候，我们还是会做同样的选择，现在回过头看可能会有不同的想法，但那时候的选择还是最好的。” 在百年咖啡店里，泰子慢慢地讲着，这一路的经历真的很精彩，有那么…",
+        "body": [
+          "“其实回到当初的时候，我们还是会做同样的选择，现在回过头看可能会有不同的想法，但那时候的选择还是最好的。”",
+          "",
+          "在百年咖啡店里，泰子慢慢地讲着，这一路的经历真的很精彩，有那么一瞬间会恍惚一下，我们竟然还能在这里见面。两个独自旅行的人，即使只有这一天，时间线重合在世界的十字路口，欧洲在左，亚洲在右。",
+          "",
+          "虽然觉得在记录时，用古诗会有矫情刻意的感觉，但是",
+          "",
+          "一曲清歌满樽酒，人生何处不相逢。",
+          "发布地点　土耳其·伊斯坦布尔·Kurukahveci Mehmet Efendi"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-30/01.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-30/02.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-30/03.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-30/04.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-30/05.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-30/06.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-30/07.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-30/08.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-30/09.jpg"
+          }
+        ]
+      },
+      {
+        "id": "moments-2026-06-29",
+        "date": "2026-06-29",
+        "time": "17:58",
+        "category": "朋友圈",
+        "title": "圣索菲亚大教堂里面，是拜占庭，是君士坦丁堡，还是伊斯坦布尔",
+        "summary": "",
+        "body": [
+          "圣索菲亚大教堂里面，是拜占庭，是君士坦丁堡，还是伊斯坦布尔",
+          "发布地点　土耳其·伊斯坦布尔·The Hagia Sophia Grand Mosque"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-29/01.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-29/02.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-29/03.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-29/04.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-29/05.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-29/06.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-29/07.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-29/08.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-29/09.jpg"
+          }
+        ]
+      },
+      {
+        "id": "moments-2026-06-28",
+        "date": "2026-06-28",
+        "time": "18:24",
+        "category": "朋友圈",
+        "title": "站在博斯普鲁斯海峡边，一个土耳其小孩跑过来拿着谷歌翻译给我看…",
+        "summary": "站在博斯普鲁斯海峡边，一个土耳其小孩跑过来拿着谷歌翻译给我看，上面用中文翻译着土耳其语“我能和你拍张照片嘛？” 想起来几年前在西湖边，离开时和民宿阿姨拍了张合照，阿姨热情…",
+        "body": [
+          "站在博斯普鲁斯海峡边，一个土耳其小孩跑过来拿着谷歌翻译给我看，上面用中文翻译着土耳其语“我能和你拍张照片嘛？”",
+          "",
+          "想起来几年前在西湖边，离开时和民宿阿姨拍了张合照，阿姨热情地分享着她年轻时在法国的照片，可惜照片只有一张，她说你这样真好，多拍点照片。",
+          "",
+          "其实小的时候并不喜欢拍照，那会出去玩，爸妈想多拍点，我总是很不耐烦，觉得以后时间多的是。但时间这东西，好像当你感觉到它的时候，它就已经走了。",
+          "",
+          "旅行时总喜欢胡思乱想，现在照片里的我在想着这些，若干年前，摁下快门的那一瞬间，又在想什么呢。一会给这里的猫猫讲两句，看着太悠闲了，小东西得来点烦恼😎",
+          "发布地点　土耳其·伊斯坦布尔"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-28/01.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-28/02.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-28/03.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-28/04.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-28/05.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-28/06.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-28/07.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-28/08.jpg"
+          },
+          {
+            "type": "image",
+            "src": "./assets/moments/2026-06-28/09.jpg"
+          }
+        ]
       }
     ]
   }

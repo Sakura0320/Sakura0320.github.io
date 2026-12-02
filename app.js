@@ -154,7 +154,9 @@
     }
     return null;
   }
-  function stopAudio() { panel.querySelector("audio")?.pause(); }
+  function stopMedia() {
+    for (const player of panel.querySelectorAll("audio, video")) player.pause();
+  }
 
   function syncRoute() {
     if (phase === "leaving") return;
@@ -162,7 +164,7 @@
     const route = readRoute();
     if (!route) {
       if (phase === "inside") {
-        stopAudio();
+        stopMedia();
         if (dialog.open) dialog.close();
         panel.replaceChildren();
         displayedTopic = "";
@@ -180,7 +182,7 @@
     home.classList.add("visible");
     if (route.id === "home") {
       const previous = displayedTopic;
-      stopAudio();
+      stopMedia();
       if (dialog.open) dialog.close();
       panel.replaceChildren();
       displayedTopic = "";
@@ -194,7 +196,7 @@
     if (previousTopic === "album" && route.id === "album" && !Number.isInteger(route.photoIndex)) {
       route.focusIndex = displayedPhotoIndex;
     }
-    stopAudio();
+    stopMedia();
     panel.replaceChildren();
     displayedTopic = route.id;
     displayedPostId = route.post?.id;

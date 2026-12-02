@@ -175,6 +175,30 @@ body:has(#home[data-appearance="dark"]) #panel[data-topic="blog"] {
   line-break: strict;
 }
 .journal-prose p:last-child { margin-bottom: 0; }
+.journal-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 7px;
+  list-style: none;
+  padding: 0;
+  margin: 1.3rem 0;
+}
+.journal-gallery li { min-width: 0; overflow: hidden; border-radius: 8px; background: var(--journal-light); }
+.journal-photo { display: block; cursor: zoom-in; }
+.journal-photo:focus-visible { outline-offset: -3px; }
+#panel-content .journal-gallery :is(img, video) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+#panel-content .journal-gallery video { object-fit: contain; background: #171d19; }
+#panel-content .journal-gallery li:only-child :is(img, video) {
+  aspect-ratio: auto;
+  max-height: 72vh;
+  object-fit: contain;
+}
+#panel-content .journal-gallery li:only-child video { min-height: 10rem; }
 .journal-continue {
   display: flex;
   align-items: center;
