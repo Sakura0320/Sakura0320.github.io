@@ -126,9 +126,6 @@ html:has(.simon-intro:not([hidden])) { overflow: hidden; }
   text-shadow: 0 1px 5px #232327;
 }
 .simon-intro .intro-shortcuts a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-.simon-intro .github-corner { position: absolute; right: 0; top: 0; width: 80px; height: 80px; color: #fff; }
-.simon-intro .github-corner:hover .octo-arm { animation: octocat-wave 560ms ease-in-out; }
-@keyframes octocat-wave { 0%,100% {transform:rotate(0)} 20%,60% {transform:rotate(-25deg)} 40%,80% {transform:rotate(10deg)} }
 .simon-intro .arrow { position: absolute; left: 49.5%; top: 95%; transform: translate3d(-50%,0,0); }
 .simon-intro .arrow-1 { animation: arrow-movement 2s ease-in-out infinite; }
 .simon-intro .arrow-2 { animation: arrow-movement 2s 1s ease-in-out infinite; }
@@ -146,7 +143,6 @@ html:has(.simon-intro:not([hidden])) { overflow: hidden; }
 @media (max-width:1024px) { .simon-intro .content-subtitle {font-size:1em;} }
 @media (max-width:800px) { .simon-intro .content-title { font-size: 2em; } }
 @media (max-width:500px) {
-  .simon-intro .github-corner .octo-arm { animation: octocat-wave 560ms ease-in-out; }
   .simon-intro .intro-shortcuts { gap: 0 11px; }
 }
 @media (max-height:430px) {

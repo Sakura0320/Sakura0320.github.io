@@ -6,7 +6,7 @@
 | --- | --- |
 | `background.js` | 来自上游可读源文件 `src/js/background.js`，保留求解器、着色器、泛光、光束、随机初始注墨和原作者 Pavel Dobryakov 的 MIT 声明。2026-12-02 将脚本包装为可挂载和释放的函数，输入改为首屏内的指针位置，接入本地纹理、后台暂停、GPU 回收和无 WebGL 降级。 |
 | `background.png` | 原样复制自上游 `src/assets/background.png`，是显示着色器的抖动纹理。 |
-| `intro.js` | 首页 HTML 中的 GitHub 角标、SVG 波浪形状来自上游编译后的 `dist/index.html`。动画参数复制自 `src/components/scripts.pug`，三个并行的 anime.js 转场来自 `src/js/main.js` 的 `switchPage`。2026-12-02 接入自定义姓名与逐字副标题、可访问的按钮、五个栏目捷径及重播。 |
+| `intro.js` | SVG 波浪形状来自上游编译后的 `dist/index.html`。动画参数复制自 `src/components/scripts.pug`，三个并行的 anime.js 转场来自 `src/js/main.js` 的 `switchPage`。2026-12-02 接入自定义姓名与逐字副标题、可访问的按钮、五个栏目捷径及重播，并移除右上角 GitHub 链接。 |
 | `intro.css` | 字体、淡入、逐字发光、标题阴影、流光按钮和双箭头等样式来自上游 `src/css/intro/intro.less`、`src/css/layout/layout.less` 和 `src/css/common/variable.less`。2026-12-02 限定开场样式范围，并添加移动端、键盘及减少动态效果支持。 |
 | `still.webp` | 本工程用以上 WebGL 渲染器和同一套原始参数生成的无字静帧。在系统减弱动态效果、设备缺少 WebGL 或画布丢失时显示。 |
 | `anime.min.js`、`anime.js` | 原站转场依赖 anime.js 3.2.1，分别为 npm 官方发行包中的运行文件和可读源文件，均原样复制。默认使用本地 `anime.min.js`。 |

@@ -56,6 +56,27 @@ window.SITE_CONTENT = {
   ],
   "music": [
     {
+      "title": "爱琴海",
+      "artist": "Jay Chou",
+      "src": "./assets/music/library/aegean-sea.m4a",
+      "cover": "./assets/music/library/aegean-sea-cover.webp",
+      "coverAlt": "爱琴海的唱片封面"
+    },
+    {
+      "title": "Letting Go",
+      "artist": "蔡健雅",
+      "src": "./assets/music/library/letting-go.mp3",
+      "cover": "./assets/music/library/letting-go-cover.webp",
+      "coverAlt": "Letting Go的唱片封面"
+    },
+    {
+      "title": "情歌",
+      "artist": "梁静茹",
+      "src": "./assets/music/library/qing-ge.mp3",
+      "cover": "./assets/music/library/qing-ge-cover.webp",
+      "coverAlt": "情歌的唱片封面"
+    },
+    {
       "title": "窗边慢拍",
       "artist": "本站示例曲 · 合成钢琴",
       "src": "./assets/music/quiet-window.wav",
